@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sudeesh Muthu Murugesan — Robotics · CV · ML</title>
+<meta name="description" content="Sudeesh Muthu Murugesan — M.S. Computer Science student at the University of Virginia, working on robot learning, 3D perception and dexterous manipulation.">
+<title>Sudeesh Muthu Murugesan — Robotics · Robot Learning · 3D Vision</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -61,7 +62,7 @@ nav{
 .nav-links{display:flex;gap:26px;font-family:var(--mono);font-size:12px;color:var(--ink-dim)}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:var(--signal)}
-@media(max-width:640px){.nav-links{display:none}}
+@media(max-width:640px){.nav-in{padding:12px 20px}.nav-links{display:flex;gap:16px;overflow-x:auto;width:100%;white-space:nowrap}}
 
 /* ---- hero ---- */
 header{padding:90px 0 70px;position:relative}
@@ -69,8 +70,10 @@ header{padding:90px 0 70px;position:relative}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--signal)}
 /* ---- profile photo ---- */
 .hero-content{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:64px;align-items:center}
-.profile-photo{width:270px;height:270px;justify-self:end;border:1px solid var(--line-bright);border-radius:50%;overflow:hidden}
-.profile-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-photo{width:270px;height:270px;justify-self:end;border:1px solid var(--line-bright);border-radius:50%;overflow:hidden;position:relative;display:grid;place-items:center}
+.profile-photo::before{content:"SM";font-size:3rem;color:var(--ink-faint);font-weight:600}
+.profile-photo img[hidden]{display:none}
+.profile-photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 @media(max-width:720px){.hero-content{grid-template-columns:1fr;gap:28px}.profile-photo{width:190px;height:190px;justify-self:start;order:-1}}
 
 h1{
@@ -94,7 +97,7 @@ h1 .glow{color:var(--signal)}
 .btn.solid:hover{background:#e6e6e6;color:var(--void)}
 
 /* ---- section frame ---- */
-section{padding:64px 0;border-top:1px solid var(--line)}
+section{scroll-margin-top:56px;padding:64px 0;border-top:1px solid var(--line)}
 .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:44px}
 .sec-num{font-family:var(--mono);font-size:13px;color:var(--signal)}
 .sec-title{font-family:var(--disp);font-weight:600;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em}
@@ -129,6 +132,8 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 .proj-pts li{padding-left:18px;position:relative;font-size:.95rem;color:var(--ink-dim);line-height:1.55}
 .proj-pts li::before{content:"›";position:absolute;left:0;color:var(--signal);font-family:var(--mono)}
 .proj-pts li b{color:var(--ink);font-weight:500}
+.project-links{margin-top:18px}
+.earlier-heading{margin:46px 0 8px}
 .guide{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:10px}
 
 /* ---- experience ---- */
@@ -182,9 +187,9 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
 .f-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
 .f-note{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -209,19 +214,19 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
       <div>
         <div class="eyebrow reveal">M.S. Computer Science · University of Virginia</div>
     <h1 class="reveal">Sudeesh Muthu<br>Murugesan<span class="glow">.</span></h1>
-    <p class="lede reveal">I build intelligent systems at the intersection of <em>robotics, computer vision, and machine learning</em> ranging from 3D scientific imaging to LiDAR perception and autonomous navigation.</p>
+    <p class="lede reveal">I build learning-based robotic systems that connect <em>3D perception, robot learning, and manipulation</em>. I am interested in dexterous manipulation and learning from egocentric human video.</p>
     <div class="hero-meta reveal">
-      <span><b>Focus</b> Robotics · Computer Vision · Machine Learning</span>
-      <span><b>M.S. Computer Science</b> 2026 — 2027</span>
+      <span><b>Focus</b> Robot Learning · 3D Vision · Manipulation</span>
+      <span><b>M.S. Computer Science</b> Aug 2026 — Dec 2027 (expected)</span>
     </div>
     <div class="contact-row reveal">
-      <a class="btn solid" href="mailto:sudeeshmuthum@gmail.com">↗ sudeeshmuthum@gmail.com</a>
+      <a class="btn solid" href="mailto:uyk8dp@virginia.edu">↗ uyk8dp@virginia.edu</a>
       <a class="btn" href="https://github.com/Sudeesh07" data-link="github">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/sudeesh-m-66b88a202/" data-link="linkedin">LinkedIn</a>
         </div>
       </div>
       <div class="profile-photo reveal">
-        <img src="images/profile.jpg" alt="Sudeesh Muthu Murugesan">
+        <img src="images/profile.jpg" alt="Sudeesh Muthu Murugesan" onerror="this.hidden=true">
       </div>
     </div>
   </div>
@@ -232,15 +237,18 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
     <div class="sec-head reveal"><span class="sec-num">00</span><span class="sec-title">About</span><span class="sec-tag">// who_am_i</span></div>
     <div class="about-grid">
       <div class="about-body reveal">
-        <p>I did my B.Tech in Electronics and Computer Engineering from Vellore Institute of Technology, Chennai, India and currently pursuing an <strong>M.S. in Computer Science at the University of Virginia</strong>, with a focus on <strong>robotics, computer vision, and machine learning</strong>. I enjoy building systems that connect perception, learning, and real-world decision making.</p>
-        <p>My previous work spans <strong>3D segmentation of cryo-ET tomograms</strong>, <strong>stereo image super-resolution</strong>, and <strong>causal counterfactual explanations</strong> for medical time-series. I've also worked on LiDAR-based autonomous navigation at IIT Madras and edge-cloud diffusion systems at Samsung.</p>
+        <p>I am an <strong>M.S. Computer Science (thesis)</strong> student at the University of Virginia. My interests include robot learning, 3D perception, and dexterous manipulation from egocentric human video.</p>
+        <p>My recent projects investigate RGB-D perception for robot picking in clutter, vision-language-action models, retrospective state repair in world models, and imitation learning on a physical robot arm. Previously, I worked on LiDAR-based autonomous navigation at IIT Madras, edge-cloud diffusion systems at Samsung, and 3D scientific imaging.</p>
+        <p>I completed my <strong>B.Tech in Electronics and Computer Engineering</strong> at Vellore Institute of Technology, Chennai, in June 2026.</p>
       </div>
       <div class="facts reveal">
-        <div class="fact"><span class="k">DEGREE</span><span class="v">M.S. Computer Science<br><small>University of Virginia</small></span></div>
-        <div class="fact"><span class="k">YEARS</span><span class="v">2026 — 2027</span></div>
-        <!-- <div class="fact"><span class="k">GPA</span><span class="v">8.69 <small>/10</small></span></div> -->
+        <div class="fact"><span class="k">M.S. (THESIS)</span><span class="v">Computer Science<br><small>University of Virginia</small></span></div>
+        <div class="fact"><span class="k">GRADUATION</span><span class="v">Dec 2027 (expected)</span></div>
+        <div class="fact"><span class="k">GRAD GPA</span><span class="v">3.838 / 4.0</span></div>
+        <div class="fact"><span class="k">B.TECH</span><span class="v">Electronics and Computer Engineering<br><small>VIT Chennai · 2022 — 2026</small></span></div>
+        <div class="fact"><span class="k">UG GPA</span><span class="v">3.73 / 4.0</span></div>
         <div class="fact"><span class="k">BASED</span><span class="v">Charlottesville, VA, USA</span></div>
-        <div class="fact"><span class="k">STACK</span><span class="v">Python · C++ · TensorFlow · PyTorch · ROS2 · CUDA </span></div>
+        <div class="fact"><span class="k">COURSEWORK</span><span class="v">3D Computer Vision · Learning for Interactive Robotics · Probabilistic Machine Learning</span></div>
       </div>
     </div>
   </div>
@@ -248,7 +256,55 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
 
 <section id="work">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">01</span><span class="sec-title">Research &amp; Projects</span><span class="sec-tag">// 3 selected</span></div>
+    <div class="sec-head reveal"><span class="sec-num">01</span><span class="sec-title">Research &amp; Projects</span><span class="sec-tag">// selected work</span></div>
+
+    <article class="proj reveal">
+      <div class="proj-viz">
+        <div class="proj-date">OCT 2026 — NOV 2026</div>
+      </div>
+      <div>
+        <h3 class="proj-name">3D-SmolVLA · RGB-D Perception for Robot Picking in Clutter</h3>
+        <p class="proj-sub">Language-conditioned multi-view perception and grasp estimation</p>
+        <ul class="proj-pts">
+          <li>Built a <b>four-camera RGB-D pipeline</b> for a simulated Franka Panda in ManiSkill 3 using frozen SigLIP features, multi-view 3D reconstruction, and grasp estimation. Reduced horizontal grasp-position error from <b>11.6 mm to 2.2 mm</b>.</li>
+          <li>Achieved <b>100% target selection across 136 held-out cluttered scenes</b>; identified segmentation spillover onto neighboring objects as a remaining source of point-cloud error.</li>
+          <li>Used counterfactual tests to expose weak language grounding in SmolVLA and evaluated 3D token injection and LoRA. Feeding grasp estimates increased pick success from <b>2% to 53%</b> on 92 development scenes.</li>
+        </ul>
+        <div class="project-links"><a class="btn" href="https://github.com/Sudeesh07/OUA3D-VLA">GitHub repository ↗</a></div>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="proj-viz">
+        <div class="proj-date">OCT 2026 — NOV 2026</div>
+      </div>
+      <div>
+        <h3 class="proj-name">World Models · Retrospective Physical Evidence Repair</h3>
+        <p class="proj-sub">Object-centric state estimation using evidence from later observations</p>
+        <ul class="proj-pts">
+          <li>Built an <b>object-centric world model</b> capable of repairing previously estimated states using later frames, without retraining.</li>
+          <li>Across five seeds per task, reduced trajectory error by <b>20.8% on ManiSkill PushCube</b> and <b>65.5% on Box2D air hockey</b>.</li>
+          <li>Used <b>80% fewer encoder evaluations</b> than full replay in the air hockey task.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="proj-viz">
+        <div class="proj-date">SEP 2026 — OCT 2026</div>
+      </div>
+      <div>
+        <h3 class="proj-name">Imitation Learning with ACT · SO-ARM101</h3>
+        <p class="proj-sub">Leader-follower teleoperation, behavior cloning, and real-robot deployment</p>
+        <ul class="proj-pts">
+          <li>Collected and curated <b>35 teleoperation episodes</b> (15,750 frames at 15 Hz) in LeRobot, removing four corrupted episodes with static or frozen actions.</li>
+          <li>Trained a <b>51.6M-parameter ACT policy</b> with a ResNet-18 backbone and 100-step action chunks on an NVIDIA A40 via Slurm, reducing training loss from 23.09 to 0.069.</li>
+          <li>Deployed the policy on the physical arm; in a 28-second trial, it recovered from a missed grasp and completed the lift autonomously.</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="sub-h earlier-heading reveal">Earlier research projects</div>
 
     <article class="proj reveal">
       <div class="proj-viz">
@@ -301,16 +357,16 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
 
 <section id="experience">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">02</span><span class="sec-title">Experience</span><span class="sec-tag">// internships</span></div>
+    <div class="sec-head reveal"><span class="sec-num">02</span><span class="sec-title">Experience</span><span class="sec-tag">// research · industry</span></div>
     <div class="xp">
       <div class="xp-item reveal">
         <div>
-          <div class="xp-org">IIT Madras<span class="role">Robotics Intern</span></div>
+          <div class="xp-org">IIT Madras<span class="role">Summer Robotics Intern</span></div>
           <div class="xp-when">MAY 2025 — JUL 2025 · Chennai</div>
         </div>
         <ul class="xp-pts">
           <li>Developed a <b>LiDAR-based freespace prediction</b> pipeline for autonomous robot navigation using reinforcement learning and temporal scene forecasting.</li>
-          <li>Built an end-to-end perception stack converting LiDAR scans into occupancy grids; trained <b>PPO navigation agents</b> integrated with a ConvLSTM future-freespace predictor.</li>
+          <li>Built a ROS 2/Gazebo perception stack converting LiDAR scans into occupancy grids; trained <b>PPO navigation agents</b> integrated with a ConvLSTM future-freespace predictor.</li>
         </ul>
       </div>
       <div class="xp-item reveal">
@@ -324,6 +380,15 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
           <li>Implemented differential privacy, adaptive early exiting, and bandwidth-aware scheduling to balance latency, privacy, and image quality.</li>
         </ul>
       </div>
+      <div class="xp-item reveal">
+        <div>
+          <div class="xp-org">Technocrats Robotics<span class="role">Robotics Software Team Member</span></div>
+          <div class="xp-when">SEP 2023 — AUG 2024 · Chennai</div>
+        </div>
+        <ul class="xp-pts">
+          <li>Implemented OpenCV-based arrow detection on an <b>NVIDIA Jetson Nano</b> for URC/IRC rovers, mapping detected arrow orientation to ROS 2 navigation commands.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -334,27 +399,27 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
     <div class="skill-grid reveal">
       <div class="skill-cell">
         <h4>Languages</h4>
-        <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">R</span><span class="chip">MATLAB</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">MATLAB</span></div>
       </div>
       <div class="skill-cell">
-        <h4>ML &amp; AI</h4>
-        <div class="chips"><span class="chip">Deep Learning</span><span class="chip">Reinforcement Learning</span><span class="chip">Computer Vision</span><span class="chip">Generative AI</span><span class="chip">Explainable AI</span><span class="chip">Diffusion Models</span><span class="chip">Time-Series</span><span class="chip">Representation Learning</span></div>
-      </div>
-      <div class="skill-cell">
-        <h4>Frameworks</h4>
-        <div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Scikit-learn</span><span class="chip">OpenCV</span><span class="chip">Keras</span><span class="chip">NumPy</span><span class="chip">Pandas</span></div>
+        <h4>Robot Learning</h4>
+        <div class="chips"><span class="chip">Vision-Language-Action Models</span><span class="chip">Imitation Learning</span><span class="chip">ACT</span><span class="chip">Reinforcement Learning</span><span class="chip">PPO</span><span class="chip">World Models</span></div>
       </div>
       <div class="skill-cell">
         <h4>Robotics &amp; Simulation</h4>
-        <div class="chips"><span class="chip">ROS2</span><span class="chip">Gazebo</span><span class="chip">LiDAR Processing</span><span class="chip">SLAM</span><span class="chip">Autonomous Navigation</span><span class="chip">SolidWorks</span></div>
+        <div class="chips"><span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">ManiSkill 3</span><span class="chip">NVIDIA Isaac</span><span class="chip">LeRobot</span><span class="chip">Gymnasium</span><span class="chip">Jetson Nano</span></div>
+      </div>
+      <div class="skill-cell">
+        <h4>3D Perception &amp; Vision</h4>
+        <div class="chips"><span class="chip">RGB-D</span><span class="chip">Multi-view Geometry</span><span class="chip">Point Clouds</span><span class="chip">Segmentation</span><span class="chip">Object Detection</span><span class="chip">Stereo Vision</span><span class="chip">LiDAR</span></div>
+      </div>
+      <div class="skill-cell">
+        <h4>ML &amp; Frameworks</h4>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">OpenCV</span><span class="chip">TensorFlow</span><span class="chip">Deep Learning</span><span class="chip">Diffusion Models</span><span class="chip">Representation Learning</span></div>
       </div>
       <div class="skill-cell">
         <h4>Tools &amp; Platforms</h4>
-        <div class="chips"><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">CUDA</span><span class="chip">Tableau</span><span class="chip">Power BI</span></div>
-      </div>
-      <div class="skill-cell">
-        <h4>Research Areas</h4>
-        <div class="chips"><span class="chip">Cryo-ET Segmentation</span><span class="chip">Stereo Vision</span><span class="chip">Medical Imaging</span><span class="chip">Edge AI</span><span class="chip">Multi-Agent Systems</span></div>
+        <div class="chips"><span class="chip">Linux</span><span class="chip">Git</span><span class="chip">Docker</span><span class="chip">Slurm</span><span class="chip">CUDA</span></div>
       </div>
     </div>
   </div>
@@ -416,10 +481,9 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
 
 <footer>
   <div class="wrap">
-    <div class="f-big">Let's build something that <a href="mailto:sudeeshmuthum@gmail.com">sees clearly</a>.</div>
     <!-- <div class="f-sub">Open to robotics, computer vision, and machine learning research and engineering roles.</div> -->
     <div class="f-links">
-      <a class="btn solid" href="mailto:sudeeshmuthum@gmail.com">↗ Email me</a>
+      <a class="btn solid" href="mailto:uyk8dp@virginia.edu">↗ Email me</a>
       <a class="btn" href="https://github.com/Sudeesh07" data-link="github">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/sudeesh-m-66b88a202/" data-link="linkedin">LinkedIn</a>
     </div>
@@ -428,8 +492,11 @@ footer{border-top:1px solid var(--line);padding:54px 0 70px;text-align:center}
 </footer>
 
 <script>
-const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+if ('IntersectionObserver' in window) {
+ document.documentElement.classList.add('js');
+ const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%5*40)+'ms';io.observe(el)});
+}
 </script>
 </body>
 </html>
